@@ -6,6 +6,7 @@ export type TableColumnType =
   | 'number'
   | 'date'
   | 'currency'
+  | 'egress'
   | 'boolean'
   | 'custom'
   | 'progress'
@@ -47,9 +48,8 @@ export type ButtonSeverity =
   | 'help'
   | 'contrast'
   | 'warn';
-export type SeverityFunction = (
-  value: any
-) => 'success' | 'info' | 'danger' | 'help' | 'primary' | 'secondary' | 'warn';
+export type TagSeverity = 'success' | 'info' | 'warn' | 'danger' | 'secondary' | 'contrast';
+export type SeverityFunction = (value: any) => TagSeverity | null | undefined;
 
 // Interfaces principales
 export interface SelectOption {
@@ -81,6 +81,7 @@ export interface TableColumn {
   customTemplate?: TemplateRef<any>;
   severity?: SeverityFunction;
   showValue?: boolean;
+  colorField?: string;
   imageField?: string;
   imageStyle?: Record<string, any>;
   displayField?: string;
@@ -128,7 +129,7 @@ export interface TableConfig {
   skeleton?: boolean;
   emptyMessage?: string;
   errorMessage?: string;
-  responsive?: boolean;
+  responsiveLayout?: 'stack' | 'scroll';
   exportable?: boolean;
   headerActions?: boolean;
   retryCallback?: () => void;

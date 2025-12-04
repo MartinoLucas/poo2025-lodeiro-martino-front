@@ -13,7 +13,7 @@ import {
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { Observable, Subject } from 'rxjs';
+import { Subject } from 'rxjs';
 import { debounceTime, takeUntil } from 'rxjs/operators';
 import { ToastComponent } from '../toast/toast.component';
 
@@ -25,13 +25,13 @@ import { InputIconModule } from 'primeng/inputicon';
 import { IconFieldModule } from 'primeng/iconfield';
 import { MultiSelectModule } from 'primeng/multiselect';
 import { InputTextModule } from 'primeng/inputtext';
-import { DropdownModule } from 'primeng/dropdown';
+import { SelectModule } from 'primeng/select';
 import { SliderModule } from 'primeng/slider';
 import { ProgressBarModule } from 'primeng/progressbar';
-import { CalendarModule } from 'primeng/calendar';
+import { DatePickerModule } from 'primeng/datepicker';
 import { TooltipModule } from 'primeng/tooltip';
 import { SkeletonModule } from 'primeng/skeleton';
-import { OverlayPanelModule } from 'primeng/overlaypanel';
+import { PopoverModule } from 'primeng/popover';
 
 // Interfaces y utilidades
 import {
@@ -42,6 +42,7 @@ import {
   ButtonSeverity,
   ValidationResult,
   ExportOptions,
+  TagSeverity,
 } from './table.interfaces';
 import { TableUtils } from './table.utils';
 
@@ -58,13 +59,13 @@ import { TableUtils } from './table.utils';
     InputIconModule,
     MultiSelectModule,
     InputTextModule,
-    DropdownModule,
+    SelectModule,
     SliderModule,
     ProgressBarModule,
-    CalendarModule,
+    DatePickerModule,
     TooltipModule,
     SkeletonModule,
-    OverlayPanelModule,
+    PopoverModule,
   ],
   providers: [ToastComponent],
   templateUrl: './table.component.html',
@@ -117,10 +118,18 @@ export class TableComponent implements OnInit, OnDestroy {
     )
   );
 
-  effectiveConfig = computed(() => ({
-    ...TableUtils.getDefaultConfig(),
-    ...this.config(),
-  }));
+  effectiveConfig = computed(() => {
+    const merged = {
+      ...TableUtils.getDefaultConfig(),
+      ...this.config(),
+    };
+
+    if (!merged.responsiveLayout) {
+      merged.responsiveLayout = 'stack';
+    }
+
+    return merged;
+  });
 
   // Subjects para cleanup y debounce
   private destroy$ = new Subject<void>();
@@ -255,11 +264,9 @@ export class TableComponent implements OnInit, OnDestroy {
     return TableUtils.getFieldValue(object, path);
   }
 
-  getSeverity(value: any, column: TableColumn): string {
-    if (column.severity) {
-      return column.severity(value);
-    }
-    return 'info';
+  getSeverity(value: any, column: TableColumn): TagSeverity | null | undefined {
+    const resolved = column.severity ? column.severity(value) : undefined;
+    return resolved ?? 'info';
   }
 
   isActionVisible(action: TableAction, rowData: any): boolean {

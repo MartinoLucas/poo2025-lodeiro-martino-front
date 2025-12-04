@@ -4,13 +4,15 @@ import { Component, signal } from '@angular/core';
 import { ActivityListComponent } from './components/activity-list/activity-list.component';
 import { StatsCardComponent } from './components/stats-card/stats-card.component';
 
+import { TableComponent } from '../../shared/ui/table/table.component';
+
 type Stat = { label: string; value: string; hint?: string };
 type Activity = { title: string; when: string };
 
 @Component({
   selector: 'app-dashboard',
   standalone: true,
-  imports: [StatsCardComponent, ActivityListComponent],
+  imports: [StatsCardComponent, ActivityListComponent, TableComponent],
   templateUrl: './dashboard.component.html',
   styles: [':host { display:block; }'],
 })

@@ -218,7 +218,7 @@ export class TableUtils {
       currentPageReportTemplate: 'Mostrando {first} a {last} de {totalRecords} registros',
       globalFilter: true,
       filterDelay: 300,
-      responsive: true,
+      responsiveLayout: 'stack',
       loading: false,
       skeleton: false,
       emptyMessage: 'No se encontraron registros.',
