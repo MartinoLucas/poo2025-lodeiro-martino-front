@@ -1,0 +1,14 @@
+<!-- src/app/ui/layout/main-layout/main-layout.component.html -->
+<app-sidebar-drawer />
+
+<!-- Wrapper del TOPBAR que aplica padding-left en desktop -->
+<div [ngClass]="desktopPad()" class="transition-all">
+  <app-topbar />
+</div>
+
+<!-- Wrapper del MAIN que aplica el mismo padding -->
+<div [ngClass]="desktopPad()" class="transition-all">
+  <main class="mx-auto max-w-7xl p-4 md:p-6">
+    <router-outlet />
+  </main>
+</div>

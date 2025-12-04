@@ -1,0 +1,24 @@
+version: '3.8'
+
+services:
+  frontend-dev:
+    build:
+      context: .
+      target: dev
+    volumes:
+      - .:/app
+      - /app/node_modules
+    ports:
+      - "4200:4200"
+    environment:
+      - BACKEND_URL=http://localhost:8080
+    command: npm run start
+
+  frontend-prod:
+    build:
+      context: .
+      target: prod
+    ports:
+      - "8081:8080"
+    environment:
+      - BACKEND_URL=${BACKEND_URL:-http://api.example.com}

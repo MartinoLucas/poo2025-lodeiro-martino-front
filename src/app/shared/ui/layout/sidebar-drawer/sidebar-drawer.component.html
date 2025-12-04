@@ -1,0 +1,234 @@
+<!-- src/app/ui/layout/sidebar-drawer/sidebar-drawer.component.html -->
+
+<!-- Drawer SOLO en mobile (solo se monta si isMobile() === true) -->
+@if (isMobile()) {
+<p-drawer
+  #drawerRef
+  [visible]="visible()"
+  (visibleChange)="onVisibleChange($event)"
+  [modal]="true"
+  [position]="'left'"
+  [dismissible]="true"
+  [showCloseIcon]="false"
+  [blockScroll]="true"
+>
+  <ng-template #headless>
+    <ng-container *ngTemplateOutlet="sidebarContent"></ng-container>
+  </ng-template>
+</p-drawer>
+}
+
+<!-- Aside FIJO en desktop (sin overlay) -->
+<aside
+  class="fixed inset-y-0 left-0 z-30 hidden w-72 border-r border-surface bg-surface-0 dark:bg-surface-900 md:block transition-transform duration-200"
+  [class.-translate-x-full]="!visible()"
+>
+  <ng-container *ngTemplateOutlet="sidebarContent"></ng-container>
+</aside>
+
+<!-- Contenido reutilizable entre Drawer y Aside -->
+<ng-template #sidebarContent>
+  <div class="flex h-full flex-col">
+    <div class="flex items-center justify-between px-6 pt-4 shrink-0">
+      <span class="inline-flex items-center gap-2">
+        <!-- Logo -->
+        <svg width="28" height="28" viewBox="0 0 31 33" class="block">
+          <path d="M5 5h21v21H5z" class="fill-primary/10" />
+        </svg>
+        <span class="text-2xl font-semibold text-primary">Your Logo</span>
+      </span>
+      <span class="md:hidden">
+        <p-button
+          type="button"
+          (click)="closeCallback($event)"
+          icon="pi pi-times"
+          rounded="true"
+          outlined="true"
+          styleClass="h-8 w-8"
+        />
+      </span>
+    </div>
+
+    <div class="overflow-y-auto">
+      <!-- Grupo: FAVORITES -->
+      <ul class="m-0 list-none p-4">
+        <li>
+          <div
+            pRipple
+            pStyleClass="@next"
+            enterFromClass="hidden"
+            enterActiveClass="animate-slidedown"
+            leaveToClass="hidden"
+            leaveActiveClass="animate-slideup"
+            class="p-ripple flex cursor-pointer items-center justify-between p-4 text-surface-600 dark:text-surface-200"
+          >
+            <span class="font-medium">FAVORITES</span>
+            <i class="pi pi-chevron-down"></i>
+          </div>
+          <ul class="m-0 overflow-hidden list-none p-0">
+            <li>
+              <a
+                routerLink="/dashboard"
+                pRipple
+                class="p-ripple flex cursor-pointer items-center rounded-border p-4 text-surface-700 duration-150 hover:bg-surface-100 dark:text-surface-100 dark:hover:bg-surface-700"
+              >
+                <i class="pi pi-home mr-2"></i>
+                <span class="font-medium">Dashboard</span>
+              </a>
+            </li>
+            <li>
+              <a
+                pRipple
+                class="p-ripple flex cursor-pointer items-center rounded-border p-4 text-surface-700 duration-150 hover:bg-surface-100 dark:text-surface-100 dark:hover:bg-surface-700"
+              >
+                <i class="pi pi-bookmark mr-2"></i>
+                <span class="font-medium">Bookmarks</span>
+              </a>
+            </li>
+
+            <!-- Submenú ejemplo -->
+            <li>
+              <a
+                pRipple
+                pStyleClass="@next"
+                enterFromClass="hidden"
+                enterActiveClass="animate-slidedown"
+                leaveToClass="hidden"
+                leaveActiveClass="animate-slideup"
+                class="p-ripple flex cursor-pointer items-center rounded-border p-4 text-surface-700 duration-150 hover:bg-surface-100 dark:text-surface-100 dark:hover:bg-surface-700"
+              >
+                <i class="pi pi-chart-line mr-2"></i>
+                <span class="font-medium">Reports</span>
+                <i class="pi pi-chevron-down ml-auto"></i>
+              </a>
+              <ul
+                class="m-0 hidden overflow-y-hidden pl-4 pr-0 transition-all duration-[400ms] ease-in-out list-none py-0"
+              >
+                <li>
+                  <a
+                    pRipple
+                    class="p-ripple flex cursor-pointer items-center rounded-border p-4 text-surface-700 duration-150 hover:bg-surface-100 dark:text-surface-100 dark:hover:bg-surface-700"
+                  >
+                    <i class="pi pi-table mr-2"></i>
+                    <span class="font-medium">View</span>
+                  </a>
+                </li>
+                <li>
+                  <a
+                    pRipple
+                    class="p-ripple flex cursor-pointer items-center rounded-border p-4 text-surface-700 duration-150 hover:bg-surface-100 dark:text-surface-100 dark:hover:bg-surface-700"
+                  >
+                    <i class="pi pi-search mr-2"></i>
+                    <span class="font-medium">Search</span>
+                  </a>
+                </li>
+              </ul>
+            </li>
+
+            <li>
+              <a
+                pRipple
+                class="p-ripple flex cursor-pointer items-center rounded-border p-4 text-surface-700 duration-150 hover:bg-surface-100 dark:text-surface-100 dark:hover:bg-surface-700"
+              >
+                <i class="pi pi-users mr-2"></i>
+                <span class="font-medium">Team</span>
+              </a>
+            </li>
+            <li>
+              <a
+                pRipple
+                class="p-ripple flex cursor-pointer items-center rounded-border p-4 text-surface-700 duration-150 hover:bg-surface-100 dark:text-surface-100 dark:hover:bg-surface-700"
+              >
+                <i class="pi pi-comments mr-2"></i>
+                <span class="font-medium">Messages</span>
+                <span
+                  class="ml-auto inline-flex h-6 min-w-6 items-center justify-center rounded-full bg-primary text-primary-contrast"
+                  >3</span
+                >
+              </a>
+            </li>
+            <li>
+              <a
+                pRipple
+                class="p-ripple flex cursor-pointer items-center rounded-border p-4 text-surface-700 duration-150 hover:bg-surface-100 dark:text-surface-100 dark:hover:bg-surface-700"
+              >
+                <i class="pi pi-calendar mr-2"></i>
+                <span class="font-medium">Calendar</span>
+              </a>
+            </li>
+            <li>
+              <a
+                pRipple
+                class="p-ripple flex cursor-pointer items-center rounded-border p-4 text-surface-700 duration-150 hover:bg-surface-100 dark:text-surface-100 dark:hover:bg-surface-700"
+              >
+                <i class="pi pi-cog mr-2"></i>
+                <span class="font-medium">Settings</span>
+              </a>
+            </li>
+          </ul>
+        </li>
+      </ul>
+
+      <!-- Grupo: APPLICATION -->
+      <ul class="m-0 list-none p-4">
+        <li>
+          <div
+            pRipple
+            pStyleClass="@next"
+            enterFromClass="hidden"
+            enterActiveClass="animate-slidedown"
+            leaveToClass="hidden"
+            leaveActiveClass="animate-slideup"
+            class="p-ripple flex cursor-pointer items-center justify-between p-4 text-surface-600 dark:text-surface-200"
+          >
+            <span class="font-medium">APPLICATION</span>
+            <i class="pi pi-chevron-down"></i>
+          </div>
+          <ul class="m-0 overflow-hidden list-none p-0">
+            <li>
+              <a
+                pRipple
+                class="p-ripple flex cursor-pointer items-center rounded-border p-4 text-surface-700 duration-150 hover:bg-surface-100 dark:text-surface-100 dark:hover:bg-surface-700"
+              >
+                <i class="pi pi-folder mr-2"></i>
+                <span class="font-medium">Projects</span>
+              </a>
+            </li>
+            <li>
+              <a
+                pRipple
+                class="p-ripple flex cursor-pointer items-center rounded-border p-4 text-surface-700 duration-150 hover:bg-surface-100 dark:text-surface-100 dark:hover:bg-surface-700"
+              >
+                <i class="pi pi-chart-bar mr-2"></i>
+                <span class="font-medium">Performance</span>
+              </a>
+            </li>
+            <li>
+              <a
+                pRipple
+                class="p-ripple flex cursor-pointer items-center rounded-border p-4 text-surface-700 duration-150 hover:bg-surface-100 dark:text-surface-100 dark:hover:bg-surface-700"
+              >
+                <i class="pi pi-cog mr-2"></i>
+                <span class="font-medium">Settings</span>
+              </a>
+            </li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+
+    <div class="mt-auto">
+      <hr class="mx-4 mb-4 border-0 border-t border-surface" />
+      <a
+        pRipple
+        class="p-ripple m-4 flex cursor-pointer items-center gap-2 rounded-border p-4 text-surface-700 duration-150 hover:bg-surface-100 dark:text-surface-100 dark:hover:bg-surface-700"
+      >
+        <p-avatar
+          image="https://primefaces.org/cdn/primeng/images/demo/avatar/amyelsner.png"
+          shape="circle"
+        />
+        <span class="font-bold">Amy Elsner</span>
+      </a>
+    </div>
+  </div>
+</ng-template>

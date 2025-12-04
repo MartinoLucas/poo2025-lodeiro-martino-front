@@ -1,0 +1,99 @@
+@if (isLoading()) {
+  <div class="flex items-center justify-center min-h-screen">
+    <p-progressSpinner></p-progressSpinner>
+  </div>
+} @else {
+  <div class="flex flex-col items-center justify-center z-50">
+    <div
+      style="
+        border-radius: 56px;
+        padding: 0.3rem;
+        background: linear-gradient(180deg, var(--primary-color) 10%, rgba(33, 150, 243, 0) 30%);
+      "
+    >
+      <div
+        class="w-full bg-surface-0 dark:bg-surface-900 py-20 px-8 sm:px-20"
+        style="border-radius: 53px"
+      >
+        <div class="text-center mb-8">
+          <svg
+            role="img"
+            aria-label="MEVIP logo"
+            focusable="false"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 710 390"
+            role="img"
+            aria-label="MEVIP logo"
+            class="scale-75"
+          >
+            <defs>
+              <linearGradient
+                id="mevipGradient"
+                x1="0"
+                y1="195.0"
+                x2="710"
+                y2="195.0"
+                gradientUnits="userSpaceOnUse"
+              >
+                <stop offset="0%" stop-color="#8A2BE2" />
+                <stop offset="60%" stop-color="#7B1FA2" />
+                <stop offset="100%" stop-color="#5B2366" />
+              </linearGradient>
+            </defs>
+            <g transform="translate(-352, -805)" fill="url(#mevipGradient)" fill-rule="evenodd">
+              <path
+                d="M 414 1194 L 882 1194 L 896 1178 L 898 1171 L 432 1171 L 423 1179 L 414 1191 Z M 937 1076 L 877 1077 L 878 1154 L 891 1153 L 891 1091 L 922 1090 L 922 1093 L 903 1117 L 903 1119 L 920 1119 L 938 1096 Z M 740 1058 L 727 1058 L 727 1074 L 724 1076 L 674 1076 L 674 1108 L 681 1108 L 682 1087 L 740 1086 Z M 596 1039 L 591 1042 L 515 1140 L 493 1140 L 494 1152 L 519 1153 L 525 1150 L 587 1069 L 589 1136 L 596 1136 Z M 489 1039 L 485 1041 L 408 1140 L 379 1140 L 372 1149 L 372 1152 L 407 1152 L 472 1069 L 474 1136 L 489 1136 Z M 634 976 L 632 978 L 632 990 L 623 991 L 623 1139 L 609 1140 L 608 1151 L 611 1153 L 635 1153 L 638 1151 L 638 1137 L 651 1136 L 652 1151 L 754 1152 L 756 1150 L 756 1125 L 754 1123 L 741 1123 L 739 1134 L 649 1134 L 647 1132 L 647 993 L 649 991 L 733 991 L 742 977 Z M 616 975 L 591 975 L 587 977 L 523 1060 L 522 992 L 516 991 L 516 1092 L 522 1087 L 592 995 L 598 990 L 618 990 L 618 977 Z M 501 975 L 476 975 L 469 980 L 353 1131 L 352 1136 L 377 1136 L 484 996 L 491 990 L 503 990 L 503 978 Z M 786 972 L 758 973 L 758 991 L 746 992 L 733 1011 L 726 1017 L 674 1017 L 674 1049 L 721 1049 L 720 1042 L 682 1042 L 681 1022 L 740 1021 L 758 1003 L 759 1138 L 771 1138 L 771 982 L 773 980 L 788 980 Z M 506 960 L 865 961 L 881 943 L 882 938 L 523 938 L 510 952 Z M 1061 821 L 1042 821 L 805 1132 L 798 1138 L 778 1138 L 779 1155 L 808 1154 L 855 1094 L 856 1154 L 870 1154 L 870 1077 L 868 1076 L 1061 825 Z M 1041 805 L 1006 805 L 999 811 L 809 1059 L 808 991 L 805 988 L 800 988 L 800 1087 L 806 1082 L 1003 824 L 1009 820 L 1032 820 L 1040 810 Z"
+              />
+            </g>
+          </svg>
+          <!-- <div class="text-surface-900 dark:text-surface-0 text-3xl font-medium mb-4">
+          Bienvenido a Mi Evento Vip
+        </div> -->
+          <span class="text-muted-color font-medium">Inicia sesión para continuar</span>
+        </div>
+
+        <form [formGroup]="loginForm" (ngSubmit)="singIn()">
+          <label
+            for="email1"
+            class="block text-surface-900 dark:text-surface-0 text-xl font-medium mb-2"
+            >Email</label
+          >
+          <input
+            #emailInput
+            pInputText
+            id="email1"
+            type="text"
+            placeholder="Email"
+            class="w-full md:w-[30rem] mb-8"
+            formControlName="email"
+          />
+
+          <label
+            for="password1"
+            class="block text-surface-900 dark:text-surface-0 font-medium text-xl mb-2"
+            >Constraseña</label
+          >
+          <p-password
+            id="password1"
+            formControlName="password"
+            placeholder="Constraseña"
+            [toggleMask]="true"
+            styleClass="mb-4"
+            [fluid]="true"
+            [feedback]="false"
+            (keydown.enter)="singIn()"
+          ></p-password>
+
+          <!-- <div class="flex items-center justify-between mt-2 mb-8 gap-8">
+                                <div class="flex items-center">
+                                    <p-checkbox [(ngModel)]="checked" id="rememberme1" binary class="mr-2"></p-checkbox>
+                                    <label for="rememberme1">Remember me</label>
+                                </div>
+                                <span class="font-medium no-underline ml-2 text-right cursor-pointer text-primary">Forgot password?</span>
+                            </div> -->
+          <p-button type="submit" label="Iniciar sesión" styleClass="w-full"></p-button>
+        </form>
+      </div>
+    </div>
+  </div>
+}

@@ -1,0 +1,8 @@
+<!-- src/app/features/dashboard/components/stats-card/stats-card.component.html -->
+<article class="rounded-lg border border-surface bg-surface-0 p-4 shadow-sm dark:bg-surface-900">
+  <div class="text-sm text-surface-500">{{ label() }}</div>
+  <div class="mt-1 text-2xl font-semibold">{{ value() }}</div>
+  @if (hint()) {
+  <div class="mt-1 text-xs text-surface-500">{{ hint() }}</div>
+  }
+</article>

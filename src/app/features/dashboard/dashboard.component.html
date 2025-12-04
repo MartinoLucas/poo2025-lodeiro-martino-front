@@ -1,0 +1,22 @@
+<!-- src/app/features/dashboard/dashboard.component.html -->
+<section class="grid gap-4 md:grid-cols-3">
+  @for (s of stats(); track s.label) {
+  <app-stats-card [label]="s.label" [value]="s.value" [hint]="s.hint" />
+  }
+</section>
+
+<section class="mt-6 grid gap-4 lg:grid-cols-3">
+  <div class="lg:col-span-2">
+    <div class="rounded-lg border border-surface p-4 shadow-sm bg-surface-0 dark:bg-surface-900">
+      <h2 class="mb-3 text-lg font-semibold">Overview</h2>
+      @defer {
+      <!-- Aquí podrías lazy-loadear un chart pesado -->
+      <div class="h-48 grid place-items-center text-sm text-surface-500">Chart placeholder</div>
+      } @loading {
+      <div class="h-48 grid place-items-center text-sm text-surface-500">Loading…</div>
+      }
+    </div>
+  </div>
+
+  <app-activity-list [items]="activities()" />
+</section>

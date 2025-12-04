@@ -1,0 +1,13 @@
+<!-- src/app/features/dashboard/components/activity-list/activity-list.component.html -->
+<section class="rounded-lg border border-surface p-4 shadow-sm bg-surface-0 dark:bg-surface-900">
+  <h2 class="mb-3 text-lg font-semibold">Recent activity</h2>
+
+  <ul class="m-0 list-none divide-y divide-surface">
+    @for (a of items(); track a) {
+    <li class="flex items-center justify-between py-3">
+      <span class="text-sm">{{ a.title }}</span>
+      <span class="text-xs text-surface-500">{{ a.when }}</span>
+    </li>
+    }
+  </ul>
+</section>
